@@ -1,0 +1,131 @@
+[single]
+2026-12-17T12:53:19+00:00 MEMORY_LIMIT=384 CPU_MAX_OCCUPY=100 MULTI_THREAD_ENABLE=false uid=1003 launcher=3896 window=160s
+2026-12-17T12:53:51+00:00 elapsed_s=32.50 observed_end=program_exit returncode=-15
+
+2026-12-17 12:53:23,315 [INFO] [CpuWorker] Current Load: 5.00%
+2026-12-17 12:53:26,421 [INFO] [CpuWorker] Current Load: 12.49%
+2026-12-17 12:53:29,527 [INFO] [CpuWorker] Current Load: 13.58%
+2026-12-17 12:53:32,635 [INFO] [CpuWorker] Current Load: 18.63%
+2026-12-17 12:53:35,744 [INFO] [CpuWorker] Current Load: 18.81%
+2026-12-17 12:53:38,853 [INFO] [CpuWorker] Current Load: 23.59%
+2026-12-17 12:53:41,961 [INFO] [CpuWorker] Current Load: 32.84%
+2026-12-17 12:53:45,066 [INFO] [CpuWorker] Current Load: 39.51%
+2026-12-17 12:53:48,174 [INFO] [CpuWorker] Current Load: 45.56%
+2026-12-17 12:53:51,279 [INFO] [CpuWorker] Current Load: 54.03%
+2026-12-17 12:53:51,387 [CRITICAL] [CpuWorker] CPU Threshold Violated! (54.03%).
+>>> [SYSTEM] WATCHDOG: INITIATING EMERGENCY ABORT (SIGTERM) <<<
+
+2026-12-17T12:53:19+00:00 t=0.0s $ monitor.sh --process agent-app-leak
+[HEALTH CHECK]
+process agent-app-leak [OK] PID:3896
+[WARNING] port 15034 is not listening
+
+2026-12-17T12:53:24+00:00 t=5.5s $ monitor.sh --process agent-app-leak
+[HEALTH CHECK]
+process agent-app-leak [OK] PID:3910
+tcp/15034 LISTEN [OK]
+firewall active
+[RESOURCE MONITORING] CPU:2.0% MEM:23.7% DISK_USED:20%
+[PROCESS] PID:3910 RSS_KiB:21340 CPU_lifetime:12.8% STAT:SN
+[WARNING] MEM threshold exceeded (23.7% > 10%)
+
+2026-12-17T12:53:29+00:00 t=10.8s $ monitor.sh --process agent-app-leak
+[HEALTH CHECK]
+process agent-app-leak [OK] PID:3910
+tcp/15034 LISTEN [OK]
+firewall active
+[RESOURCE MONITORING] CPU:4.8% MEM:23.1% DISK_USED:20%
+[PROCESS] PID:3910 RSS_KiB:21340 CPU_lifetime:6.6% STAT:SN
+[WARNING] MEM threshold exceeded (23.1% > 10%)
+
+2026-12-17T12:53:35+00:00 t=16.2s $ monitor.sh --process agent-app-leak
+[HEALTH CHECK]
+process agent-app-leak [OK] PID:3910
+tcp/15034 LISTEN [OK]
+firewall active
+[RESOURCE MONITORING] CPU:2.9% MEM:22.8% DISK_USED:20%
+[PROCESS] PID:3910 RSS_KiB:21340 CPU_lifetime:4.8% STAT:SN
+[WARNING] MEM threshold exceeded (22.8% > 10%)
+
+2026-12-17T12:53:40+00:00 t=21.6s $ monitor.sh --process agent-app-leak
+[HEALTH CHECK]
+process agent-app-leak [OK] PID:3910
+tcp/15034 LISTEN [OK]
+firewall active
+[RESOURCE MONITORING] CPU:11.7% MEM:22.8% DISK_USED:20%
+[PROCESS] PID:3910 RSS_KiB:21340 CPU_lifetime:3.9% STAT:SN
+[WARNING] MEM threshold exceeded (22.8% > 10%)
+
+2026-12-17T12:53:46+00:00 t=27.0s $ monitor.sh --process agent-app-leak
+[HEALTH CHECK]
+process agent-app-leak [OK] PID:3910
+tcp/15034 LISTEN [OK]
+firewall active
+[RESOURCE MONITORING] CPU:6.0% MEM:22.7% DISK_USED:20%
+[PROCESS] PID:3910 RSS_KiB:21340 CPU_lifetime:3.4% STAT:SN
+[WARNING] MEM threshold exceeded (22.7% > 10%)
+
+2026-12-17T12:53:51+00:00 t=32.3s $ monitor.sh --process agent-app-leak
+[HEALTH CHECK]
+[WARNING] process agent-app-leak absent
+[WARNING] port 15034 is not listening
+
+[cpu-burst]
+2026-12-17T12:59:22+00:00 MEMORY_LIMIT=384 CPU_MAX_OCCUPY=100 MULTI_THREAD_ENABLE=false uid=1003 launcher=6175 window=75s
+2026-12-17T12:59:53+00:00 elapsed_s=31.40 observed_end=program_exit returncode=-15
+
+$ top -b -d 0.10 -n 700 -w 140 -p 6189
+top - 12:59:28 up 17 min,  0 users,  load average: 0.48, 0.46, 0.33
+Tasks:   1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  4.5 us,  4.5 sy,  4.5 ni, 86.4 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :    713.4 total,    533.1 free,    181.2 used,     97.0 buff/cache
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.    532.1 avail Mem
+
+  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 6189 agent-a+  30  10   26996  21564  11608 S   0.0   3.0   0:00.70 agent-app-leak
+
+top - 12:59:40 up 18 min,  0 users,  load average: 0.37, 0.43, 0.33
+Tasks:   1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.0 sy, 30.0 ni, 70.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :    713.4 total,    531.9 free,    182.4 used,     97.1 buff/cache
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.    531.0 avail Mem
+
+  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 6189 agent-a+  30  10   26996  21564  11608 S  30.0   3.0   0:00.80 agent-app-leak
+
+2026-12-17 12:59:25,307 [INFO] [CpuWorker] Current Load: 5.00%
+2026-12-17 12:59:28,413 [INFO] [CpuWorker] Current Load: 7.56%
+2026-12-17 12:59:31,517 [INFO] [CpuWorker] Current Load: 14.34%
+2026-12-17 12:59:34,621 [INFO] [CpuWorker] Current Load: 17.33%
+2026-12-17 12:59:37,725 [INFO] [CpuWorker] Current Load: 26.58%
+2026-12-17 12:59:40,829 [INFO] [CpuWorker] Current Load: 34.78%
+2026-12-17 12:59:43,933 [INFO] [CpuWorker] Current Load: 36.73%
+2026-12-17 12:59:47,047 [INFO] [CpuWorker] Current Load: 44.82%
+2026-12-17 12:59:50,153 [INFO] [CpuWorker] Current Load: 46.86%
+2026-12-17 12:59:53,257 [INFO] [CpuWorker] Current Load: 54.44%
+2026-12-17 12:59:53,362 [CRITICAL] [CpuWorker] CPU Threshold Violated! (54.440000000000005%).
+>>> [SYSTEM] WATCHDOG: INITIATING EMERGENCY ABORT (SIGTERM) <<<
+
+[cpu20]
+2026-12-17T12:50:38+00:00 MEMORY_LIMIT=384 CPU_MAX_OCCUPY=20 MULTI_THREAD_ENABLE=false uid=1003 launcher=2699 window=160s
+2026-12-17T12:53:18+00:00 elapsed_s=160.01 observed_end=end_of_observation returncode=-15
+
+2026-12-17 12:50:42,771 [INFO] >>> Scenario Selected: [Healthy System Monitoring]
+2026-12-17 12:51:04,682 [INFO] [CpuWorker] Peak reached (20.00%). Starting cooldown...
+2026-12-17 12:51:14,008 [INFO] [CpuWorker] Cooldown complete (5.00%). Resuming load increase...
+2026-12-17 12:51:26,434 [INFO] [CpuWorker] Peak reached (20.00%). Starting cooldown...
+2026-12-17 12:51:30,056 [INFO] [System] Memory Cache Flushed. Process Stabilized.
+2026-12-17 12:51:35,755 [INFO] [CpuWorker] Cooldown complete (5.00%). Resuming load increase...
+2026-12-17 12:51:45,074 [INFO] [CpuWorker] Peak reached (20.00%). Starting cooldown...
+2026-12-17 12:52:00,601 [INFO] [CpuWorker] Cooldown complete (5.00%). Resuming load increase...
+2026-12-17 12:52:13,027 [INFO] [CpuWorker] Peak reached (20.00%). Starting cooldown...
+2026-12-17 12:52:21,710 [INFO] [System] Memory Cache Flushed. Process Stabilized.
+2026-12-17 12:52:22,346 [INFO] [CpuWorker] Cooldown complete (5.00%). Resuming load increase...
+2026-12-17 12:52:38,028 [INFO] [CpuWorker] Peak reached (20.00%). Starting cooldown...
+2026-12-17 12:52:50,536 [INFO] [CpuWorker] Cooldown complete (5.00%). Resuming load increase...
+2026-12-17 12:53:02,958 [INFO] [CpuWorker] Peak reached (20.00%). Starting cooldown...
+2026-12-17 12:53:12,277 [INFO] [CpuWorker] Cooldown complete (5.00%). Resuming load increase...
+2026-12-17 12:53:12,975 [INFO] [System] Memory Cache Flushed. Process Stabilized.
+2026-12-17 12:53:18,491 [INFO] [CpuWorker] Peak reached (20.00%). Starting cooldown...
+
+2026-12-17 12:53:18,491 [INFO] [CpuWorker] Peak reached (20.00%). Starting cooldown...

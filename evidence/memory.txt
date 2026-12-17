@@ -1,0 +1,113 @@
+[memory50]
+2026-12-17T12:50:17+00:00 MEMORY_LIMIT=50 CPU_MAX_OCCUPY=100 MULTI_THREAD_ENABLE=false uid=1003 launcher=2546 window=80s
+2026-12-17T12:50:24+00:00 elapsed_s=6.42 observed_end=program_exit returncode=-9
+
+2026-12-17 12:50:21,004 [INFO] [MemoryWorker] Current Heap: 25MB
+2026-12-17 12:50:24,064 [INFO] [MemoryWorker] Current Heap: 50MB
+2026-12-17 12:50:24,066 [CRITICAL] [MemoryGuard] Memory limit exceeded (50MB >= 50MB) / (Recommend Over 256MB)
+2026-12-17 12:50:24,067 [CRITICAL] [MemoryGuard] Self-terminating process 2560 to prevent system instability.
+>>> [SYSTEM] SELF-TERMINATED (Memory Limit Exceeded) <<<
+
+2026-12-17T12:50:17+00:00 t=0.0s $ monitor.sh --process agent-app-leak
+[HEALTH CHECK]
+process agent-app-leak [OK] PID:2546
+[WARNING] port 15034 is not listening
+
+2026-12-17T12:50:23+00:00 t=5.4s $ monitor.sh --process agent-app-leak
+[HEALTH CHECK]
+process agent-app-leak [OK] PID:2560
+tcp/15034 LISTEN [OK]
+firewall active
+[RESOURCE MONITORING] CPU:9.0% MEM:23.8% DISK_USED:19%
+
+[memory100]
+2026-12-17T12:50:25+00:00 MEMORY_LIMIT=100 CPU_MAX_OCCUPY=100 MULTI_THREAD_ENABLE=false uid=1003 launcher=2599 window=110s
+2026-12-17T12:50:38+00:00 elapsed_s=13.42 observed_end=program_exit returncode=-9
+
+2026-12-17 12:50:29,064 [INFO] [MemoryWorker] Current Heap: 25MB
+2026-12-17 12:50:32,167 [INFO] [MemoryWorker] Current Heap: 50MB
+2026-12-17 12:50:35,235 [INFO] [MemoryWorker] Current Heap: 75MB
+2026-12-17 12:50:38,293 [INFO] [MemoryWorker] Current Heap: 100MB
+2026-12-17 12:50:38,295 [CRITICAL] [MemoryGuard] Memory limit exceeded (100MB >= 100MB) / (Recommend Over 256MB)
+2026-12-17 12:50:38,295 [CRITICAL] [MemoryGuard] Self-terminating process 2613 to prevent system instability.
+>>> [SYSTEM] SELF-TERMINATED (Memory Limit Exceeded) <<<
+
+2026-12-17T12:50:25+00:00 t=0.0s $ monitor.sh --process agent-app-leak
+[HEALTH CHECK]
+process agent-app-leak [OK] PID:2599
+[WARNING] port 15034 is not listening
+
+2026-12-17T12:50:30+00:00 t=5.3s $ monitor.sh --process agent-app-leak
+[HEALTH CHECK]
+process agent-app-leak [OK] PID:2613
+tcp/15034 LISTEN [OK]
+firewall active
+[RESOURCE MONITORING] CPU:4.8% MEM:28.6% DISK_USED:20%
+[PROCESS] PID:2613 RSS_KiB:72492 CPU_lifetime:13.7% STAT:SN
+[WARNING] MEM threshold exceeded (28.6% > 10%)
+
+2026-12-17T12:50:35+00:00 t=10.7s $ monitor.sh --process agent-app-leak
+[HEALTH CHECK]
+process agent-app-leak [OK] PID:2613
+tcp/15034 LISTEN [OK]
+firewall active
+[RESOURCE MONITORING] CPU:2.0% MEM:32.8% DISK_USED:20%
+[PROCESS] PID:2613 RSS_KiB:98096 CPU_lifetime:7.8% STAT:SN
+[WARNING] MEM threshold exceeded (32.8% > 10%)
+
+[memory200]
+2026-12-17T12:58:27+00:00 MEMORY_LIMIT=200 CPU_MAX_OCCUPY=100 MULTI_THREAD_ENABLE=false uid=1003 launcher=5894 window=70s
+2026-12-17T12:58:53+00:00 elapsed_s=26.30 observed_end=program_exit returncode=-9
+
+2026-12-17 12:58:31,640 [INFO] [MemoryWorker] Current Heap: 25MB
+2026-12-17 12:58:34,752 [INFO] [MemoryWorker] Current Heap: 50MB
+2026-12-17 12:58:37,860 [INFO] [MemoryWorker] Current Heap: 75MB
+2026-12-17 12:58:40,970 [INFO] [MemoryWorker] Current Heap: 100MB
+2026-12-17 12:58:44,084 [INFO] [MemoryWorker] Current Heap: 125MB
+2026-12-17 12:58:47,202 [INFO] [MemoryWorker] Current Heap: 150MB
+2026-12-17 12:58:50,335 [INFO] [MemoryWorker] Current Heap: 175MB
+2026-12-17 12:58:53,444 [INFO] [MemoryWorker] Current Heap: 200MB
+2026-12-17 12:58:53,447 [CRITICAL] [MemoryGuard] Memory limit exceeded (200MB >= 200MB) / (Recommend Over 256MB)
+2026-12-17 12:58:53,448 [CRITICAL] [MemoryGuard] Self-terminating process 5908 to prevent system instability.
+>>> [SYSTEM] SELF-TERMINATED (Memory Limit Exceeded) <<<
+
+2026-12-17T12:58:27+00:00 t=0.0s $ monitor.sh --process agent-app-leak
+[HEALTH CHECK]
+process agent-app-leak [OK] PID:5894
+[WARNING] port 15034 is not listening
+
+2026-12-17T12:58:32+00:00 t=5.3s $ monitor.sh --process agent-app-leak
+[HEALTH CHECK]
+process agent-app-leak [OK] PID:5908
+tcp/15034 LISTEN [OK]
+firewall active
+[RESOURCE MONITORING] CPU:2.9% MEM:26.0% DISK_USED:20%
+[PROCESS] PID:5908 RSS_KiB:46920 CPU_lifetime:14.6% STAT:SN
+[WARNING] MEM threshold exceeded (26.0% > 10%)
+
+2026-12-17T12:58:37+00:00 t=10.7s $ monitor.sh --process agent-app-leak
+[HEALTH CHECK]
+process agent-app-leak [OK] PID:5908
+tcp/15034 LISTEN [OK]
+firewall active
+[RESOURCE MONITORING] CPU:2.0% MEM:33.3% DISK_USED:20%
+[PROCESS] PID:5908 RSS_KiB:98128 CPU_lifetime:9.5% STAT:SN
+[WARNING] MEM threshold exceeded (33.3% > 10%)
+
+2026-12-17T12:58:43+00:00 t=16.0s $ monitor.sh --process agent-app-leak
+[HEALTH CHECK]
+process agent-app-leak [OK] PID:5908
+tcp/15034 LISTEN [OK]
+firewall active
+[RESOURCE MONITORING] CPU:12.6% MEM:39.6% DISK_USED:20%
+[PROCESS] PID:5908 RSS_KiB:149336 CPU_lifetime:7.6% STAT:SN
+[WARNING] MEM threshold exceeded (39.6% > 10%)
+
+2026-12-17T12:58:48+00:00 t=21.4s $ monitor.sh --process agent-app-leak
+[HEALTH CHECK]
+process agent-app-leak [OK] PID:5908
+tcp/15034 LISTEN [OK]
+firewall active
+[RESOURCE MONITORING] CPU:17.6% MEM:46.6% DISK_USED:20%
+[PROCESS] PID:5908 RSS_KiB:200544 CPU_lifetime:6.7% STAT:SN
+[WARNING] MEM threshold exceeded (46.6% > 10%)

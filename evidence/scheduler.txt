@@ -1,0 +1,31 @@
+2026-12-17 12:50:42,777 [INFO] [Scheduler] Task Scheduler Initialized.
+2026-12-17 12:50:42,778 [INFO] [Scheduler] Registered Tasks: ['Thread-A', 'Thread-B', 'Thread-C']
+2026-12-17 12:50:42,779 [INFO] [Scheduler] Starting task execution...
+2026-12-17 12:50:42,779 [INFO] [Thread-A] Task Started. Calculating... (20%)
+2026-12-17 12:50:42,831 [INFO] [Thread-A] Calculating... (40%)
+2026-12-17 12:50:42,883 [INFO] [Thread-A] Preempted. Progress saved at (40%)
+2026-12-17 12:50:42,936 [INFO] [Thread-B] Task Started. Calculating... (20%)
+2026-12-17 12:50:42,988 [INFO] [Thread-B] Calculating... (40%)
+2026-12-17 12:50:43,040 [INFO] [Thread-B] Preempted. Progress saved at (40%)
+2026-12-17 12:50:43,092 [INFO] [Thread-C] Task Started. Calculating... (20%)
+2026-12-17 12:50:43,144 [INFO] [Thread-C] Calculating... (40%)
+2026-12-17 12:50:43,196 [INFO] [Thread-C] Preempted. Progress saved at (40%)
+2026-12-17 12:50:43,249 [INFO] [Thread-A] Resumed. Calculating... (60%)
+2026-12-17 12:50:43,301 [INFO] [Thread-A] Calculating... (80%)
+2026-12-17 12:50:43,353 [INFO] [Thread-A] Preempted. Progress saved at (80%)
+2026-12-17 12:50:43,405 [INFO] [Thread-B] Resumed. Calculating... (60%)
+2026-12-17 12:50:43,457 [INFO] [Thread-B] Calculating... (80%)
+2026-12-17 12:50:43,509 [INFO] [Thread-B] Preempted. Progress saved at (80%)
+2026-12-17 12:50:43,561 [INFO] [Thread-C] Resumed. Calculating... (60%)
+2026-12-17 12:50:43,613 [INFO] [Thread-C] Calculating... (80%)
+2026-12-17 12:50:43,664 [INFO] [Thread-C] Preempted. Progress saved at (80%)
+2026-12-17 12:50:43,716 [INFO] [Thread-A] Resumed. Calculating... (100%)
+2026-12-17 12:50:43,769 [INFO] [Thread-B] Resumed. Calculating... (100%)
+2026-12-17 12:50:43,820 [INFO] [Thread-C] Resumed. Calculating... (100%)
+2026-12-17 12:50:43,872 [INFO] [Scheduler] All tasks completed.
+
+2026-12-17T12:50:52+00:00 t=13.7s $ ps -L -p 2713 -o pid,tid,stat,cls,rtprio,pcpu,rss,time,wchan:24,comm
+  PID   TID STAT CLS RTPRIO %CPU   RSS     TIME WCHAN                    COMMAND
+ 2713  2713 SNl   TS      -  5.7 98580 00:00:00 futex_wait_queue         agent-app-leak
+ 2713  2715 SNl   TS      -  1.8 98580 00:00:00 hrtimer_nanosleep        agent-app-leak
+ 2713  2716 SNl   TS      -  0.4 98580 00:00:00 hrtimer_nanosleep        agent-app-leak

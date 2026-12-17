@@ -1,0 +1,9 @@
+*.key
+.env
+.env.*
+*.pem
+*.zip
+*.tar
+fixture-value
+agent-app-linux-*
+agent-app-leak

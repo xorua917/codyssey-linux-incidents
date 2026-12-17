@@ -1,0 +1,53 @@
+[multi20]
+2026-12-17T12:55:31+00:00 MEMORY_LIMIT=384 CPU_MAX_OCCUPY=20 MULTI_THREAD_ENABLE=true uid=1003 launcher=4535 window=175s
+2026-12-17T12:58:26+00:00 elapsed_s=175.02 observed_end=end_of_observation returncode=-15
+
+2026-12-17 12:55:35,246 [WARNING] [System] CAUTION: Strict resource locking is enabled.
+2026-12-17 12:55:40,255 [INFO] [AgentWorker][Worker-Thread-1] LOCK ACQUIRED: [Shared_Memory_A]. (Holding...)
+2026-12-17 12:55:40,254 [INFO] [AgentWorker] Waiting for worker threads to complete transactions...
+2026-12-17 12:55:40,257 [INFO] [AgentWorker][Worker-Thread-2] LOCK ACQUIRED: [Socket_Pool_B]. (Holding...)
+2026-12-17 12:55:42,262 [INFO] [AgentWorker][Worker-Thread-1] WAITING for [Socket_Pool_B]... (Status: BLOCKED)
+2026-12-17 12:55:42,262 [INFO] [AgentWorker][Worker-Thread-2] WAITING for [Shared_Memory_A]... (Status: BLOCKED)
+
+2026-12-17T12:55:45+00:00 t=13.7s $ ps -L -p 4549 -o pid,tid,stat,cls,rtprio,pcpu,rss,time,wchan:24,comm
+  PID   TID STAT CLS RTPRIO %CPU   RSS     TIME WCHAN                    COMMAND
+ 4549  4549 SNl   TS      -  5.4 21340 00:00:00 futex_wait_queue         agent-app-leak
+ 4549  4590 SNl   TS      -  0.0 21340 00:00:00 futex_wait_queue         agent-app-leak
+ 4549  4591 SNl   TS      -  0.0 21340 00:00:00 futex_wait_queue         agent-app-leak
+2026-12-17T12:57:08+00:00 t=96.3s $ ps -L -p 4549 -o pid,tid,stat,cls,rtprio,pcpu,rss,time,wchan:24,comm
+  PID   TID STAT CLS RTPRIO %CPU   RSS     TIME WCHAN                    COMMAND
+ 4549  4549 SNl   TS      -  0.7 21340 00:00:00 futex_wait_queue         agent-app-leak
+ 4549  4590 SNl   TS      -  0.0 21340 00:00:00 futex_wait_queue         agent-app-leak
+ 4549  4591 SNl   TS      -  0.0 21340 00:00:00 futex_wait_queue         agent-app-leak
+2026-12-17T12:58:26+00:00 t=174.3s $ ps -L -p 4549 -o pid,tid,stat,cls,rtprio,pcpu,rss,time,wchan:24,comm
+  PID   TID STAT CLS RTPRIO %CPU   RSS     TIME WCHAN                    COMMAND
+ 4549  4549 SNl   TS      -  0.4 21340 00:00:00 futex_wait_queue         agent-app-leak
+ 4549  4590 SNl   TS      -  0.0 21340 00:00:00 futex_wait_queue         agent-app-leak
+ 4549  4591 SNl   TS      -  0.0 21340 00:00:00 futex_wait_queue         agent-app-leak
+
+
+2026-12-17T12:58:23+00:00 t=171.3s $ monitor.sh --process agent-app-leak
+[HEALTH CHECK]
+process agent-app-leak [OK] PID:4549
+tcp/15034 LISTEN [OK]
+firewall active
+[RESOURCE MONITORING] CPU:2.0% MEM:22.4% DISK_USED:20%
+[PROCESS] PID:4549 RSS_KiB:21340 CPU_lifetime:0.4% STAT:SNl
+[WARNING] MEM threshold exceeded (22.4% > 10%)
+
+[cpu20]
+2026-12-17T12:50:38+00:00 MEMORY_LIMIT=384 CPU_MAX_OCCUPY=20 MULTI_THREAD_ENABLE=false uid=1003 launcher=2699 window=160s
+2026-12-17T12:53:18+00:00 elapsed_s=160.01 observed_end=end_of_observation returncode=-15
+
+2026-12-17 12:50:42,771 [INFO] >>> Scenario Selected: [Healthy System Monitoring]
+2026-12-17 12:50:42,883 [INFO] [Thread-A] Preempted. Progress saved at (40%)
+2026-12-17 12:50:43,040 [INFO] [Thread-B] Preempted. Progress saved at (40%)
+2026-12-17 12:50:43,196 [INFO] [Thread-C] Preempted. Progress saved at (40%)
+2026-12-17 12:50:43,353 [INFO] [Thread-A] Preempted. Progress saved at (80%)
+2026-12-17 12:50:43,509 [INFO] [Thread-B] Preempted. Progress saved at (80%)
+2026-12-17 12:50:43,664 [INFO] [Thread-C] Preempted. Progress saved at (80%)
+2026-12-17 12:51:30,056 [INFO] [System] Memory Cache Flushed. Process Stabilized.
+2026-12-17 12:52:21,710 [INFO] [System] Memory Cache Flushed. Process Stabilized.
+2026-12-17 12:53:12,975 [INFO] [System] Memory Cache Flushed. Process Stabilized.
+
+2026-12-17 12:53:18,491 [INFO] [CpuWorker] Peak reached (20.00%). Starting cooldown...

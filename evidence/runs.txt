@@ -1,0 +1,31 @@
+[memory50]
+2026-12-17T12:50:17+00:00 MEMORY_LIMIT=50 CPU_MAX_OCCUPY=100 MULTI_THREAD_ENABLE=false uid=1003 launcher=2546 window=80s
+2026-12-17T12:50:24+00:00 elapsed_s=6.42 observed_end=program_exit returncode=-9
+
+[memory100]
+2026-12-17T12:50:25+00:00 MEMORY_LIMIT=100 CPU_MAX_OCCUPY=100 MULTI_THREAD_ENABLE=false uid=1003 launcher=2599 window=110s
+2026-12-17T12:50:38+00:00 elapsed_s=13.42 observed_end=program_exit returncode=-9
+
+[memory200]
+2026-12-17T12:58:27+00:00 MEMORY_LIMIT=200 CPU_MAX_OCCUPY=100 MULTI_THREAD_ENABLE=false uid=1003 launcher=5894 window=70s
+2026-12-17T12:58:53+00:00 elapsed_s=26.30 observed_end=program_exit returncode=-9
+
+[single]
+2026-12-17T12:53:19+00:00 MEMORY_LIMIT=384 CPU_MAX_OCCUPY=100 MULTI_THREAD_ENABLE=false uid=1003 launcher=3896 window=160s
+2026-12-17T12:53:51+00:00 elapsed_s=32.50 observed_end=program_exit returncode=-15
+
+[cpu-burst]
+2026-12-17T12:59:22+00:00 MEMORY_LIMIT=384 CPU_MAX_OCCUPY=100 MULTI_THREAD_ENABLE=false uid=1003 launcher=6175 window=75s
+2026-12-17T12:59:53+00:00 elapsed_s=31.40 observed_end=program_exit returncode=-15
+
+[cpu20]
+2026-12-17T12:50:38+00:00 MEMORY_LIMIT=384 CPU_MAX_OCCUPY=20 MULTI_THREAD_ENABLE=false uid=1003 launcher=2699 window=160s
+2026-12-17T12:53:18+00:00 elapsed_s=160.01 observed_end=end_of_observation returncode=-15
+
+[multi]
+2026-12-17T12:53:51+00:00 MEMORY_LIMIT=384 CPU_MAX_OCCUPY=100 MULTI_THREAD_ENABLE=true uid=1003 launcher=4159 window=160s
+2026-12-17T12:54:27+00:00 elapsed_s=35.82 observed_end=program_exit returncode=-15
+
+[multi20]
+2026-12-17T12:55:31+00:00 MEMORY_LIMIT=384 CPU_MAX_OCCUPY=20 MULTI_THREAD_ENABLE=true uid=1003 launcher=4535 window=175s
+2026-12-17T12:58:26+00:00 elapsed_s=175.02 observed_end=end_of_observation returncode=-15

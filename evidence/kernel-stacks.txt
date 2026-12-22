@@ -1,0 +1,70 @@
+Status: active
+/var/log/agent-app/stack-1797968355/multi20
+2026-12-22 19:39:24,488 [INFO] [AgentWorker][Worker-Thread-2] LOCK ACQUIRED: [Socket_Pool_B]. (Holding...)
+2026-12-22 19:39:24,481 [INFO] [AgentWorker][Worker-Thread-1] LOCK ACQUIRED: [Shared_Memory_A]. (Holding...)
+2026-12-22 19:39:26,495 [INFO] [AgentWorker][Worker-Thread-2] WAITING for [Shared_Memory_A]... (Status: BLOCKED)
+2026-12-22 19:39:26,496 [INFO] [AgentWorker][Worker-Thread-1] WAITING for [Socket_Pool_B]... (Status: BLOCKED)
+2026-12-22T19:39:27Z
+$ ps -L -p 594 -o user,pid,tid,stat,rss,wchan:24,comm
+USER       PID   TID STAT   RSS WCHAN                    COMMAND
+agent-a+   594   594 SNl  21784 futex_wait_queue         agent-app-leak
+agent-a+   594   672 SNl  21784 futex_wait_queue         agent-app-leak
+agent-a+   594   673 SNl  21784 futex_wait_queue         agent-app-leak
+$ sudo cat /proc/594/task/594/stack
+[<0>] futex_wait_queue+0x68/0x90
+[<0>] __futex_wait+0x151/0x1d0
+[<0>] futex_wait+0x79/0x120
+[<0>] do_futex+0xcb/0x190
+[<0>] __x64_sys_futex+0x127/0x1e0
+[<0>] do_syscall_64+0x87/0x1b0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+$ sudo cat /proc/594/task/672/stack
+[<0>] futex_wait_queue+0x68/0x90
+[<0>] __futex_wait+0x151/0x1d0
+[<0>] futex_wait+0x79/0x120
+[<0>] do_futex+0xcb/0x190
+[<0>] __x64_sys_futex+0x127/0x1e0
+[<0>] do_syscall_64+0x87/0x1b0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+$ sudo cat /proc/594/task/673/stack
+[<0>] futex_wait_queue+0x68/0x90
+[<0>] __futex_wait+0x151/0x1d0
+[<0>] futex_wait+0x79/0x120
+[<0>] do_futex+0xcb/0x190
+[<0>] __x64_sys_futex+0x127/0x1e0
+[<0>] do_syscall_64+0x87/0x1b0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+2026-12-22T19:39:31Z
+$ ps -L -p 594 -o user,pid,tid,stat,rss,wchan:24,comm
+USER       PID   TID STAT   RSS WCHAN                    COMMAND
+agent-a+   594   594 SNl  21784 futex_wait_queue         agent-app-leak
+agent-a+   594   672 SNl  21784 futex_wait_queue         agent-app-leak
+agent-a+   594   673 SNl  21784 futex_wait_queue         agent-app-leak
+$ sudo cat /proc/594/task/594/stack
+[<0>] futex_wait_queue+0x68/0x90
+[<0>] __futex_wait+0x151/0x1d0
+[<0>] futex_wait+0x79/0x120
+[<0>] do_futex+0xcb/0x190
+[<0>] __x64_sys_futex+0x127/0x1e0
+[<0>] do_syscall_64+0x87/0x1b0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+$ sudo cat /proc/594/task/672/stack
+[<0>] futex_wait_queue+0x68/0x90
+[<0>] __futex_wait+0x151/0x1d0
+[<0>] futex_wait+0x79/0x120
+[<0>] do_futex+0xcb/0x190
+[<0>] __x64_sys_futex+0x127/0x1e0
+[<0>] do_syscall_64+0x87/0x1b0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+$ sudo cat /proc/594/task/673/stack
+[<0>] futex_wait_queue+0x68/0x90
+[<0>] __futex_wait+0x151/0x1d0
+[<0>] futex_wait+0x79/0x120
+[<0>] do_futex+0xcb/0x190
+[<0>] __x64_sys_futex+0x127/0x1e0
+[<0>] do_syscall_64+0x87/0x1b0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+
+
+multi20 2026-12-22T19:39:15+00:00 MEMORY_LIMIT=384 CPU_MAX_OCCUPY=20 MULTI_THREAD_ENABLE=true uid=1003 launcher=577 window=50s
+2026-12-22T19:40:05+00:00 elapsed_s=50.02 observed_end=end_of_observation returncode=-15
